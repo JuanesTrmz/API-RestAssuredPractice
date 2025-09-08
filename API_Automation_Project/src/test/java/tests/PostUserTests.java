@@ -12,7 +12,7 @@ import static org.testng.Assert.*;
 public class PostUserTests extends TestRunner {
 
     @Test(testName = "Validate user creation")
-    public void CreateUserTest() {
+    public void createUserTest() {
         CreateUserRequest createUserRequest = CreateUserRequest.builder()
                 .Id(95)
                 .firstName("Juanes")
@@ -22,7 +22,7 @@ public class PostUserTests extends TestRunner {
                 .build();
 
         Response r = RequestBuilder.postRequest(getBaseUrl(), "/user", createUserRequest, getApiKey());
-        assertEquals(r.getStatusCode(), 200);
+        assertEquals(r.getStatusCode(), 200, "The status code doesn't match.");
 
         CreateUserResponse resp = r.as(CreateUserResponse.class);
         assertEquals(Integer.valueOf(200), resp.getCode());
